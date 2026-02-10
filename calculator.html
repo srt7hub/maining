@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор окупаемости - Good Mining</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .calc-card {
+            background: #16213e;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: #0f1535;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        select:focus, input:focus {
+            border-color: #667eea;
+        }
+        
+        .range-value {
+            text-align: right;
+            color: #667eea;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .calculate-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .results {
+            display: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+        
+        .results.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .result-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .result-value {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .highlight {
+            color: #ffd700;
+        }
+        
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: #fff;
+            color: #667eea;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← Назад</a>
+        
+        <h1>📊 Калькулятор окупаемости</h1>
+        <p class="subtitle">Рассчитайте доходность майнинга за 2 минуты</p>
+        
+        <div class="calc-card">
+            <div class="form-group">
+                <label>Выберите модель ASIC</label>
+                <select id="asicModel">
+                    <option value="s19xp">Antminer S19 XP (140 TH/s)</option>
+                    <option value="s19jpro">Antminer S19j Pro (104 TH/s)</option>
+                    <option value="s19">Antminer S19 (95 TH/s)</option>
+                    <option value="m50">Whatsminer M50 (118 TH/s)</option>
+                    <option value="m30s">Whatsminer M30S++ (112 TH/s)</option>
+                    <option value="l7">Antminer L7 (9.5 GH/s) - LTC+DOGE</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Стоимость электроэнергии (₽/кВт·ч)</label>
+                <input type="number" id="electricityCost" value="5.00" step="0.01">
+            </div>
+            
+            <div class="form-group">
+                <label>Количество устройств</label>
+                <input type="number" id="deviceCount" value="1" min="1" max="100">
+            </div>
+            
+            <div class="form-group">
+                <label>Стоимость оборудования (₽)</label>
+                <input type="number" id="devicePrice" value="150000" step="1000">
+            </div>
+            
+            <button class="calculate-btn" onclick="calculate()">
+                Рассчитать окупаемость
+            </button>
+        </div>
+        
+        <div class="results" id="results">
+            <div class="result-item">
+                <span class="result-label">Доход в месяц</span>
+                <span class="result-value" id="monthIncome">0 ₽</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Расход на электричество</span>
+                <span class="result-value" id="monthElectricity">0 ₽</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Чистая прибыль/мес</span>
+                <span class="result-value highlight" id="monthProfit">0 ₽</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Окупаемость</span>
+                <span class="result-value highlight" id="paybackPeriod">0 мес</span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Годовая доходность</span>
+                <span class="result-value" id="yearProfit">0 ₽</span>
+            </div>
+            
+            <a href="#" class="cta-button" onclick="orderConsultation()">
+                Получить точный расчёт от менеджера
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Данные ASIC-ов (хешрейт и потребление)
+        const asicData = {
+            s19xp: { hashrate: 140, power: 3010, algo: 'SHA-256' },
+            s19jpro: { hashrate: 104, power: 3068, algo: 'SHA-256' },
+            s19: { hashrate: 95, power: 3250, algo: 'SHA-256' },
+            m50: { hashrate: 118, power: 3306, algo: 'SHA-256' },
+            m30s: { hashrate: 112, power: 3472, algo: 'SHA-256' },
+            l7: { hashrate: 9.5, power: 3425, algo: 'Scrypt', unit: 'GH' }
+        };
+        
+        // Текущие награды и сложность (примерные значения, в реальности нужно API)
+        const btcPrice = 4500000; // ₽ за BTC
+        const networkDifficulty = 80000000000000000000; // Сложность сети
+        const blockReward = 6.25; // BTC за блок
+        
+        function calculate() {
+            const model = document.getElementById('asicModel').value;
+            const elecCost = parseFloat(document.getElementById('electricityCost').value);
+            const count = parseInt(document.getElementById('deviceCount').value);
+            const price = parseFloat(document.getElementById('devicePrice').value);
+            
+            const asic = asicData[model];
+            
+            // Расчёт дохода (упрощённый)
+            // В реальности нужно использовать API пулов или сервисов типа WhatToMine
+            let dailyIncomeUSD = 0;
+            
+            if (asic.algo === 'SHA-256') {
+                // Упрощённая формула для BTC
+                const networkHashrate = 500000000; // TH/s (примерно)
+                const userShare = (asic.hashrate * count) / networkHashrate;
+                const dailyBtc = 144 * blockReward * userShare; // 144 блока в сутки
+                dailyIncomeUSD = dailyBtc * (btcPrice / 75); // Курс USD/RUB ~75
+            }
+            
+            // Доход в месяц
+            const monthIncome = dailyIncomeUSD * 30 * 75; // Перевод в рубли
+            
+            // Расход на электричество
+            const dailyKwh = (asic.power * count * 24) / 1000;
+            const monthElectricity = dailyKwh * 30 * elecCost;
+            
+            // Прибыль
+            const monthProfit = monthIncome - monthElectricity;
+            
+            // Окупаемость
+            const totalInvestment = price * count;
+            const paybackMonths = monthProfit > 0 ? (totalInvestment / monthProfit).toFixed(1) : '∞';
+            
+            // Годовая прибыль
+            const yearProfit = monthProfit * 12;
+            
+            // Вывод результатов
+            document.getElementById('monthIncome').textContent = formatMoney(monthIncome);
+            document.getElementById('monthElectricity').textContent = formatMoney(monthElectricity);
+            document.getElementById('monthProfit').textContent = formatMoney(monthProfit);
+            document.getElementById('paybackPeriod').textContent = paybackMonths + ' мес';
+            document.getElementById('yearProfit').textContent = formatMoney(yearProfit);
+            
+            document.getElementById('results').classList.add('show');
+            
+            // Отправка в n8n для аналитики
+            sendToN8N('calculation', {
+                model: model,
+                count: count,
+                elecCost: elecCost,
+                result: { monthProfit, paybackMonths }
+            });
+        }
+        
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('ru-RU', {
+                style: 'currency',
+                currency: 'RUB',
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+        
+        function orderConsultation() {
+            const tg = window.Telegram.WebApp;
+            tg.openTelegramLink('https://t.me/goodmining_bot?start=consultation_calc');
+            
+            sendToN8N('consultation_request', {
+                source: 'calculator',
+                user_id: tg.initDataUnsafe.user?.id
+            });
+        }
+        
+        function sendToN8N(event, data) {
+            fetch('https://your-n8n-domain/webhook/analytics', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    event: event,
+                    data: data,
+                    timestamp: new Date().toISOString()
+                })
+            }).catch(() => {});
+        }
+        
+        // Автозаполнение цены при выборе модели
+        document.getElementById('asicModel').addEventListener('change', function() {
+            const prices = {
+                s19xp: 150000,
+                s19jpro: 95000,
+                s19: 75000,
+                m50: 120000,
+                m30s: 85000,
+                l7: 450000
+            };
+            document.getElementById('devicePrice').value = prices[this.value];
+        });
+    </script>
+</body>
+</html>
