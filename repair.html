@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сервисный центр - Good Mining</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,255,0,0.1);
+            color: #00ff88;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0,255,0,0.3);
+        }
+        
+        .status-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .service-card {
+            background: #16213e;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .service-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .service-price {
+            color: #667eea;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        
+        .service-list {
+            list-style: none;
+        }
+        
+        .service-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+        }
+        
+        .service-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .cta-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .cta-text {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: #fff;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 600;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .feature-box {
+            background: #16213e;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .feature-box-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .feature-box-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .feature-box-desc {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn">← Назад</a>
+        
+        <h1>🔧 Сервисный центр</h1>
+        <p class="subtitle">Профессиональный ремонт ASIC-майнеров в Уфе</p>
+        
+        <div class="status-badge">
+            Принимаем заказы сегодня
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-box-icon">⚡</div>
+                <div class="feature-box-title">Срочный ремонт</div>
+                <div class="feature-box-desc">от 2 часов</div>
+            </div>
+            <div class="feature-box">
+                <div class="feature-box-icon">🛡️</div>
+                <div class="feature-box-title">Гарантия</div>
+                <div class="feature-box-desc">90 дней</div>
+            </div>
+            <div class="feature-box">
+                <div class="feature-box-icon">📦</div>
+                <div class="feature-box-title">Запчасти</div>
+                <div class="feature-box-desc">в наличии</div>
+            </div>
+            <div class="feature-box">
+                <div class="feature-box-icon">🚚</div>
+                <div class="feature-box-title">Доставка</div>
+                <div class="feature-box-desc">по РФ</div>
+            </div>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-header">
+                <div class="service-icon">🔌</div>
+                <div>
+                    <div class="service-title">Диагностика</div>
+                    <div class="service-price">Бесплатно</div>
+                </div>
+            </div>
+            <ul class="service-list">
+                <li>Полная проверка всех плат</li>
+                <li>Тестирование чипов</li>
+                <li>Проверка БП</li>
+                <li>Отчёт о состоянии</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-header">
+                <div class="service-icon">🧪</div>
+                <div>
+                    <div class="service-title">Замена чипов</div>
+                    <div class="service-price">от 2 500 ₽/чип</div>
+                </div>
+            </div>
+            <ul class="service-list">
+                <li>Оригинальные чипы BM1398, BM1366</li>
+                <li>Профессиональная пайка</li>
+                <li>Тестирование после замены</li>
+                <li>Восстановление хешплат</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-header">
+                <div class="service-icon">❄️</div>
+                <div>
+                    <div class="service-title">Чистка и обслуживание</div>
+                    <div class="service-price">от 1 500 ₽</div>
+                </div>
+            </div>
+            <ul class="service-list">
+                <li>Ультразвуковая чистка плат</li>
+                <li>Замена термопасты</li>
+                <li>Чистка вентиляторов</li>
+                <li>Профилактика перегрева</li>
+            </ul>
+        </div>
+        
+        <div class="service-card">
+            <div class="service-header">
+                <div class="service-icon">💾</div>
+                <div>
+                    <div class="service-title">Прошивка</div>
+                    <div class="service-price">от 1 000 ₽</div>
+                </div>
+            </div>
+            <ul class="service-list">
+                <li>Установка кастомной прошивки</li>
+                <li>Разгон/даунвольтинг</li>
+                <li>Восстановление после сбоя</li>
+                <li>Оптимизация эффективности</li>
+            </ul>
+        </div>
+        
+        <div class="cta-section">
+            <div class="cta-title">Записаться на ремонт</div>
+            <div class="cta-text">
+                Оставьте заявку — перезвоним за 10 минут для уточнения деталей и стоимости
+            </div>
+            <button class="cta-button" onclick="openRepairRequest()">
+                Оставить заявку на ремонт
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function openRepairRequest() {
+            const tg = window.Telegram.WebApp;
+            
+            // Открываем бота с параметром repair
+            tg.openTelegramLink('https://t.me/goodmining_bot?start=repair_request');
+            
+            // Отправляем данные в n8n
+            fetch('https://your-n8n-domain/webhook/repair-request', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    user_id: tg.initDataUnsafe.user?.id,
+                    username: tg.initDataUnsafe.user?.username,
+                    source: 'webapp_repair',
+                    timestamp: new Date().toISOString()
+                })
+            }).catch(() => {});
+        }
+    </script>
+</body>
+</html>
