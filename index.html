@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Good Mining - Майнинг оборудование Уфа</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --tg-theme-bg-color: #ffffff;
+            --tg-theme-text-color: #000000;
+            --tg-theme-hint-color: #999999;
+            --tg-theme-link-color: #2481cc;
+            --tg-theme-button-color: #2481cc;
+            --tg-theme-button-text-color: #ffffff;
+            --accent-orange: #FF6B35;
+            --accent-gold: #F7931A;
+            --dark-bg: #1a1a2e;
+            --card-bg: #16213e;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark-bg);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tagline {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Navigation Cards */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .nav-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-orange), var(--accent-gold));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-card:hover::before,
+        .nav-card:active::before {
+            transform: scaleX(1);
+        }
+        
+        .nav-card:active {
+            transform: scale(0.98);
+        }
+        
+        .nav-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .nav-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .nav-desc {
+            font-size: 12px;
+            color: var(--tg-theme-hint-color);
+        }
+        
+        /* AI Assistant Section */
+        .ai-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-avatar {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .ai-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .ai-text {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .ai-button {
+            background: #fff;
+            color: #667eea;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .ai-button:active {
+            transform: scale(0.98);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Features */
+        .features {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .feature-item {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .feature-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .feature-content h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--accent-gold);
+        }
+        
+        .feature-content p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            padding: 20px 10px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-orange);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            margin-top: 5px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+n            justify-content: center;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .social-link:hover {
+            background: var(--accent-orange);
+            transform: translateY(-3px);
+        }
+        
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        
+        .chat-widget:active {
+            transform: scale(0.95);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            padding: 20px;
+        }
+        
+        .modal.active {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .message-bot {
+            background: var(--card-bg);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message-user {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chat-input-container {
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            padding: 15px 20px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .chat-input::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+        
+        .chat-send {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Loading */
+        .typing {
+            display: flex;
+            gap: 5px;
+            padding: 20px 15px;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">⛏️ Good Mining</div>
+            <div class="tagline">Продажа и ремонт майнингового оборудования</div>
+            <div class="location-badge">
+                📍 Уфа | Доставка по всей России
+            </div>
+        </header>
+        
+        <!-- Navigation Grid -->
+        <div class="nav-grid">
+            <a href="catalog.html" class="nav-card">
+                <span class="nav-icon">🛒</span>
+                <div class="nav-title">Каталог</div>
+                <div class="nav-desc">ASIC-майнеры в наличии</div>
+            </a>
+            <a href="calculator.html" class="nav-card">
+                <span class="nav-icon">📊</span>
+                <div class="nav-title">Калькулятор</div>
+                <div class="nav-desc">Расчёт окупаемости</div>
+            </a>
+            <a href="repair.html" class="nav-card">
+                <span class="nav-icon">🔧</span>
+                <div class="nav-title">Ремонт</div>
+                <div class="nav-desc">Сервисный центр</div>
+            </a>
+            <a href="contacts.html" class="nav-card">
+                <span class="nav-icon">📞</span>
+                <div class="nav-title">Контакты</div>
+                <div class="nav-desc">Связаться с нами</div>
+            </a>
+        </div>
+        
+        <!-- AI Assistant -->
+        <div class="ai-section">
+            <div class="ai-avatar">🤖</div>
+            <div class="ai-title">AI-консультант 24/7</div>
+            <div class="ai-text">
+                Задайте любой вопрос о майнинге: подбор оборудования, расчёт доходности, 
+                настройка фермы — мгновенные ответы без ожидания!
+            </div>
+            <button class="ai-button pulse" onclick="openChat()">
+                <span>💬</span>
+                Начать диалог с AI
+            </button>
+        </div>
+        
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number">500+</span>
+                <div class="stat-label">Клиентов</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">3 года</span>
+                <div class="stat-label">На рынке</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">24/7</span>
+                <div class="stat-label">Поддержка</div>
+            </div>
+        </div>
+        
+        <!-- Features -->
+        <div class="features">
+            <h2 class="section-title">
+                <span>✨</span>
+                Почему выбирают нас
+            </h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <span class="feature-icon">⚡</span>
+                    <div class="feature-content">
+                        <h3>Быстрая доставка</h3>
+                        <p>Уфа — 1 день, по России — 3-7 дней. Собственный склад в Уфе.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🛡️</span>
+                    <div class="feature-content">
+                        <h3>Официальная гарантия</h3>
+                        <p>12 месяцев на всё оборудование. Помощь с таможней.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🔧</span>
+                    <div class="feature-content">
+                        <h3>Сервисный центр</h3>
+                        <p>Ремонт ASIC-майнеров любой сложности. Запчасти в наличии.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">💰</span>
+                    <div class="feature-content">
+                        <h3>Выгодные цены</h3>
+n                        <p>Работаем без посредников. Оптовые скидки от 3 штук.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="social-links">
+                <a href="#" class="social-link" onclick="shareTelegram()">✈️</a>
+                <a href="#" class="social-link" onclick="shareWhatsApp()">📱</a>
+                <a href="#" class="social-link" onclick="callPhone()">📞</a>
+            </div>
+            <p>© 2024 Good Mining Уфа</p>
+            <p style="margin-top: 10px; font-size: 11px;">
+                ООО "Гуд Майнинг" | ИНН 1234567890
+            </p>
+        </footer>
+    </div>
+    
+    <!-- Chat Widget -->
+    <div class="chat-widget" onclick="openChat()">
+        💬
+    </div>
+    
+    <!-- Chat Modal -->
+    <div class="modal" id="chatModal">
+        <div class="modal-header">
+            <div class="modal-title">🤖 AI-консультант Good Mining</div>
+            <button class="modal-close" onclick="closeChat()">×</button>
+        </div>
+        <div class="chat-container" id="chatContainer">
+            <div class="message message-bot">
+                Привет! Я AI-ассистент Good Mining. Готов помочь с выбором оборудования, 
+                расчётом окупаемости или записью на ремонт. Чем могу помочь? ⛏️
+            </div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" 
+                   placeholder="Напишите сообщение..." 
+                   onkeypress="handleKeyPress(event)">
+            <button class="chat-send" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация Telegram WebApp
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+        
+        // Данные пользователя
+        const user = tg.initDataUnsafe.user || {};
+        const userId = user.id || 'unknown';
+        const userName = user.first_name || 'Гость';
+        
+        // Состояние чата
+        let chatHistory = [];
+        let isWaiting = false;
+        
+        // Открыть чат
+        function openChat() {
+            document.getElementById('chatModal').classList.add('active');
+            tg.HapticFeedback.impactOccurred('light');
+        }
+        
+        // Закрыть чат
+        function closeChat() {
+            document.getElementById('chatModal').classList.remove('active');
+        }
+        
+        // Отправка сообщения
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message || isWaiting) return;
+            
+            // Добавляем сообщение пользователя
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Показываем индикатор набора
+            showTyping();
+            isWaiting = true;
+            
+            try {
+                // Отправляем в n8n
+                const response = await fetch('https://your-n8n-domain/webhook/telegram-bot', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: {
+                            text: message,
+                            chat: { id: userId },
+                            from: {
+                                id: userId,
+                                first_name: userName,
+                                username: user.username || ''
+                            }
+                        },
+                        source: 'webapp',
+                        webapp: true
+                    })
+                });
+                
+                // Получаем ответ (в реальном сценарии n8n должен вернуть ответ AI)
+                // Здесь имитируем задержку и ответ
+                setTimeout(() => {
+                    hideTyping();
+                    
+                    // Имитация ответа AI (замените на реальный ответ от n8n)
+                    const aiResponse = generateAIResponse(message);
+                    addMessage(aiResponse, 'bot');
+                    
+                    isWaiting = false;
+                }, 1500);
+                
+            } catch (error) {
+                hideTyping();
+                addMessage('Извините, произошла ошибка. Попробуйте позже или свяжитесь с менеджером.', 'bot');
+                isWaiting = false;
+            }
+        }
+        
+        // Генерация ответа AI (заглушка — замените на интеграцию с n8n)
+        function generateAIResponse(message) {
+            const lowerMsg = message.toLowerCase();
+            
+            if (lowerMsg.includes('цена') || lowerMsg.includes('сколько')) {
+                return 'Цены зависят от текущего курса и наличия. Antminer S19 XP — от 150 000₽, S19j Pro — от 95 000₽. Точную стоимость подскажет менеджер. Хотите, чтобы я передал ваш запрос?';
+            }
+            if (lowerMsg.includes('доставка') || lowerMsg.includes('доставить')) {
+                return 'Доставляем по всей России! Уфа — 1 день (500₽), Москва/СПб — 2-3 дня (1500₽), другие города — 3-7 дней. Также есть самовывоз с нашего склада.';
+            }
+            if (lowerMsg.includes('ремонт') || lowerMsg.includes('сломал')) {
+                return 'Наш сервисный центр в Уфе выполняет ремонт любой сложности: замена чипов, восстановление плат, прошивка. Диагностика — бесплатно! Записаться?';
+            }
+            if (lowerMsg.includes('окупаемость') || lowerMsg.includes('доход')) {
+                return 'Окупаемость зависит от модели и цены электроэнергии. S19 XP при 5₽/кВт окупается за 8-10 месяцев. Точный расчёт доступен в нашем калькуляторе!';
+            }
+            
+            return 'Отличный вопрос! Чтобы дать точный ответ, мне нужно связать вас с менеджером. Оставьте контакт — перезвоним за 15 минут! 📞';
+        }
+        
+        // Добавление сообщения в чат
+        function addMessage(text, sender) {
+            const container = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message message-${sender}`;
+            messageDiv.textContent = text;
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+            
+            // Сохраняем в историю
+            chatHistory.push({ role: sender, content: text, time: new Date() });
+        }
+        
+        // Показать индикатор набора
+        function showTyping() {
+            const container = document.getElementById('chatContainer');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+            container.appendChild(typingDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        // Скрыть индикатор набора
+        function hideTyping() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+        
+        // Обработка Enter
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        // Поделиться в Telegram
+        function shareTelegram() {
+            tg.openTelegramLink('https://t.me/share/url?url=https://t.me/goodmining_bot&text=Good Mining - надёжный поставщик майнинг оборудования в Уфе!');
+        }
+        
+        // WhatsApp
+        function shareWhatsApp() {
+            window.open('https://wa.me/79171234567?text=Здравствуйте! Интересует майнинг оборудование', '_blank');
+        }
+        
+        // Позвонить
+        function callPhone() {
+            window.location.href = 'tel:+79171234567';
+        }
+        
+        // Отправка данных в n8n при открытии (аналитика)
+        fetch('https://your-n8n-domain/webhook/webapp-open', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: userId,
+                username: user.username,
+                first_name: userName,
+                timestamp: new Date().toISOString(),
+                source: 'webapp_main'
+            })
+        }).catch(() => {});
+    </script>
+</body>
+</html>
